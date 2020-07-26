@@ -14,3 +14,6 @@ Users can:
    * Completed
    * All
 7. Clear all completed To-dos
+
+## Usage
+![](https://gdurl.com/cbZS)
