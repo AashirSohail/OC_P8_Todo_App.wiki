@@ -13,3 +13,4 @@ Users can:
    * Active
    * Completed
    * All
+7. Clear all completed To-dos
