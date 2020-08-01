@@ -26,11 +26,48 @@ This file has all the functionalities when we interact with the frontend of the 
 * It also takes the interactions and delegate them to **template.js**. 
 * It binds functions so that can be called from **controller.js**.
 
+View that abstracts away the browser's DOM completely.
+It has two simple entry points:
+- render(command, parameterObject) Renders the given command with the options
+  - **showEntries** (responsible for showing all to-dos)
+  - **removeItem** (called when you click the cross on the extreme right of a todo)
+  - **updateElementCount** (shows updated count whenever new to-do is added or removed)
+  - **clearCompletedButton** (toggle "Clear Completed" button)
+  - **contentBlockVisibility** (toggle the main content to display or hide)
+  - **toggleAll** (toggle all to-dos complete or active)
+  - **setFilter** (filter the to-dos b/w Active, All & Completed)
+  - **clearNewTodo** (clears to-do with css class "new-todo")
+  - **elementComplete** (mark the to-do complete i.e apply css and toggle the checkbox to *checked*
+  - **editItem** (enable editing when you double-click a to-do and put the to-do on *focus*)
+  - **editItemDone** (disable editing css and put the to-do in *blur*)
+
+- bind(eventName, handler) Takes a to-do application event and registers the handler
+  - **newTodo** (when new to-do *changes*)
+  - **removeCompleted** (when the clear all completed button is _clicked_)
+  - **toggleAll** (when the arrow button is _clicked_)
+  - **itemEdit** (when you _double-click_ on a to-do)
+  - **itemRemove** (when the cross at the extreme right is _clicked_)
+  - **itemToggle** (when the checkbox is *clicked*)
+  - **itemEditDone** (when ENTER key is pressed)
+  - **itemEditCancel** (when ESCAPE key is pressed)
+
 ### controller.js
 This file is responsible for acting as a middle man as well as the file responsible for delegating tasks to **view** and **model** which then further delegate those tasks to **template** and **store**. Similarly, the call backs are then used to implement 2 way communication that resembles a tree structure.
 ![Structure](https://gdurl.com/vXA2)
 
-
-*
-*
-*
+The functions include:
+  - **setView** Loads and initialises the view
+  - **showAll** An event to fire on load. Will get all items and display them in the todo-list
+  - **showActive** Renders all active tasks
+  - **showCompleted** Renders all completed tasks
+  - **addItem** Add an item. Simply pass in the event object and it'll handle the DOM insertion and saving of the new item.
+  - **editItem** Triggers the item editing mode.
+  - **editItemSave** Finishes the item editing mode successfully.
+  - **editItemCancel** Cancels the item editing mode.
+  - **removeItem** By giving it an ID it'll find the DOM element matching that ID, remove it from the DOM and also remove it from storage.
+  - **removeCompletedItems** Will remove all completed items from the DOM and storage.
+  - **toggleComplete** Give it an ID of a model and a checkbox and it will update the item in storage based on the checkbox's state.
+  - **toggleAll** Will toggle ALL checkboxes' on/off state and completeness of models. Just pass in the event object.
+  - *_updateCount*** Updates the pieces of the page which change depending on the remaining number of to-dos.
+  - **_filter** Re-filters the todo items, based on the active route.
+  - **_updateFilterState** Simply updates the filter nav's selected states
