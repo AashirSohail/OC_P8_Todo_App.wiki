@@ -21,6 +21,11 @@ This file holds the templates for what to be displayed when user tries to enter 
 * Show remove completed to-dos when at least 1 to-do has been toggled to complete.
 * Show counter of all the active to-dos.
 
+Functions include:
+- **show** Creates an <li> HTML string and returns it for placement in your app.
+- **itemCounter** Displays a counter of how many to dos are left to complete
+- **clearCompletedButton** Updates the text within the "Clear completed" button
+
 ### view.js
 This file has all the functionalities when we interact with the frontend of the application, 
 * It also takes the interactions and delegate them to **template.js**. 
@@ -68,6 +73,26 @@ The functions include:
   - **removeCompletedItems** Will remove all completed items from the DOM and storage.
   - **toggleComplete** Give it an ID of a model and a checkbox and it will update the item in storage based on the checkbox's state.
   - **toggleAll** Will toggle ALL checkboxes' on/off state and completeness of models. Just pass in the event object.
-  - *_updateCount*** Updates the pieces of the page which change depending on the remaining number of to-dos.
+  - **_updateCount*** Updates the pieces of the page which change depending on the remaining number of to-dos.
   - **_filter** Re-filters the todo items, based on the active route.
   - **_updateFilterState** Simply updates the filter nav's selected states
+
+### model.js
+Model's sole responsibility is to perform CRUD operations on **storage** and manageing to-dos as controller delegate depending upon whatever action was taken on the **view** side.
+
+Functions include:
+  - **create** Creates a new todo model
+  - **read** Finds and returns a model in storage. If no query is given it'll simply return everything. If you pass in a string or number it'll look that up as the ID of the model to find. Lastly, you can pass it an object to match against.
+  - **update** Updates a model by giving it an ID, data to update, and a callback to fire when the update is complete.
+  - **remove** Removes a model from storage
+  - **removeAll** WARNING: Will remove ALL data from storage.
+  - **getCount** Returns a count of all todos
+
+### store.js
+Responsible for storing the to-dos in browser's local storage.
+Features include:
+  - **find** Finds items based on a query given as a JS object
+  - **findAll** Will retrieve all data from the collection
+  - **save** Will save the given data to the DB. If no item exists it will create a new item, otherwise it'll simply update an existing item's properties
+  - **remove** Will remove an item from the Store based on its ID
+  - **drop** Will drop all storage and start fresh
