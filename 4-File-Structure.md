@@ -9,11 +9,15 @@ In the **js folder** you will find:
 * app.js
 * helpers.js
 
+***
+
 ### app.js
 This file has the initialization logic which includes:
 * Setting up **template** object and passing that to **view** object.
 * Setting up **store** object and passing that to **model** object.
 * Setting up **controller** object and pass both **view** & **model** objects.
+
+***
 
 ### template.js
 This file holds the templates for what to be displayed when user tries to enter a new To-do. Which includes
@@ -26,6 +30,8 @@ Functions include:
 - **itemCounter** Displays a counter of how many to dos are left to complete
 - **clearCompletedButton** Updates the text within the "Clear completed" button
 
+***
+
 ### view.js
 This file has all the functionalities when we interact with the frontend of the application, 
 * It also takes the interactions and delegate them to **template.js**. 
@@ -34,27 +40,29 @@ This file has all the functionalities when we interact with the frontend of the 
 View that abstracts away the browser's DOM completely.
 It has two simple entry points:
 - render(command, parameterObject) Renders the given command with the options
-  - **showEntries** (responsible for showing all to-dos)
-  - **removeItem** (called when you click the cross on the extreme right of a todo)
-  - **updateElementCount** (shows updated count whenever new to-do is added or removed)
-  - **clearCompletedButton** (toggle "Clear Completed" button)
-  - **contentBlockVisibility** (toggle the main content to display or hide)
-  - **toggleAll** (toggle all to-dos complete or active)
-  - **setFilter** (filter the to-dos b/w Active, All & Completed)
-  - **clearNewTodo** (clears to-do with css class "new-todo")
-  - **elementComplete** (mark the to-do complete i.e apply css and toggle the checkbox to *checked*
-  - **editItem** (enable editing when you double-click a to-do and put the to-do on *focus*)
-  - **editItemDone** (disable editing css and put the to-do in *blur*)
+  - **showEntries** responsible for showing all to-dos
+  - **removeItem** called when you click the cross on the extreme right of a todo
+  - **updateElementCount** shows updated count whenever new to-do is added or removed
+  - **clearCompletedButton** toggle "Clear Completed" button
+  - **contentBlockVisibility** toggle the main content to display or hide
+  - **toggleAll** toggle all to-dos complete or active
+  - **setFilter** filter the to-dos b/w Active, All & Completed
+  - **clearNewTodo** clears to-do with css class "new-todo"
+  - **elementComplete** mark the to-do complete i.e apply css and toggle the checkbox to *checked*
+  - **editItem** enable editing when you double-click a to-do and put the to-do on *focus*
+  - **editItemDone** disable editing css and put the to-do in *blur*
 
-- bind(eventName, handler) Takes a to-do application event and registers the handler
-  - **newTodo** (when new to-do *changes*)
-  - **removeCompleted** (when the clear all completed button is _clicked_)
-  - **toggleAll** (when the arrow button is _clicked_)
-  - **itemEdit** (when you _double-click_ on a to-do)
-  - **itemRemove** (when the cross at the extreme right is _clicked_)
-  - **itemToggle** (when the checkbox is *clicked*)
-  - **itemEditDone** (when ENTER key is pressed)
-  - **itemEditCancel** (when ESCAPE key is pressed)
+- bind(eventName, handler Takes a to-do application event and registers the handler
+  - **newTodo** when new to-do *changes*
+  - **removeCompleted** when the clear all completed button is _clicked_
+  - **toggleAll** when the arrow button is _clicked_
+  - **itemEdit** when you _double-click_ on a to-do
+  - **itemRemove** when the cross at the extreme right is _clicked_
+  - **itemToggle** when the checkbox is *clicked*
+  - **itemEditDone** when ENTER key is pressed
+  - **itemEditCancel** when ESCAPE key is pressed
+
+***
 
 ### controller.js
 This file is responsible for acting as a middle man as well as the file responsible for delegating tasks to **view** and **model** which then further delegate those tasks to **template** and **store**. Similarly, the call backs are then used to implement 2 way communication that resembles a tree structure.
@@ -77,6 +85,8 @@ The functions include:
   - **_filter** Re-filters the todo items, based on the active route.
   - **_updateFilterState** Simply updates the filter nav's selected states
 
+***
+
 ### model.js
 Model's sole responsibility is to perform CRUD operations on **storage** and manageing to-dos as controller delegate depending upon whatever action was taken on the **view** side.
 
@@ -88,6 +98,8 @@ Functions include:
   - **removeAll** WARNING: Will remove ALL data from storage.
   - **getCount** Returns a count of all todos
 
+***
+
 ### store.js
 Responsible for storing the to-dos in browser's local storage.
 Features include:
@@ -96,3 +108,8 @@ Features include:
   - **save** Will save the given data to the DB. If no item exists it will create a new item, otherwise it'll simply update an existing item's properties
   - **remove** Will remove an item from the Store based on its ID
   - **drop** Will drop all storage and start fresh
+
+***
+
+### helper.js
+It defines some helper functions that are used throughtout the code to delegate handlers and add action listeners. It also provide query selector and query selector for all functiond for quickly accessing the elements.
