@@ -20,11 +20,15 @@ The spelling mistake prevented from the new to-do to being added.
 **3. store.js - line 87**
 The new added was assigned before being checked whether its already presnt or not.
 ### Bug:
-```for (var i = 0; i < 6; i++) {
+```
+for (var i = 0; i < 6; i++) {
    newId += charset.charAt(Math.floor(Math.random() * charset.length));
-}```
+}
+```
+___
 ### Fix:
-```var repeat = true;
+```
+var repeat = true;
 while (repeat) {
    for (var i = 0; i < 6; i++) {
      newId += charset.charAt(Math.floor(Math.random() * charset.length));
@@ -33,8 +37,9 @@ while (repeat) {
    todos.forEach( todo => {
      if(todo.id === newId) repeat = true;
    }); 
-}```
->
+}
+```
+___
 ## Performance
 **store.js - line 127**
 
@@ -49,11 +54,14 @@ for (var i = 0; i < todos.length; i++) {
     if (todos[i].id == todoId) {
         todos.splice(i, 1);
     }
-}```
-
+}
+```
+___
 ### Fix 
-```for (var i = 0; i < todos.length; i++) {
+```
+for (var i = 0; i < todos.length; i++) {
     if (todos[i].id == id) {
         todos.splice(i, 1);
     }
-}```
+}
+```
