@@ -25,7 +25,6 @@ for (var i = 0; i < 6; i++) {
    newId += charset.charAt(Math.floor(Math.random() * charset.length));
 }
 ```
-___
 ### Fix:
 ```
 var repeat = true;
@@ -56,7 +55,6 @@ for (var i = 0; i < todos.length; i++) {
     }
 }
 ```
-___
 ### Fix 
 ```
 for (var i = 0; i < todos.length; i++) {
